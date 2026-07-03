@@ -1,65 +1,151 @@
-# Bird Bounding Box Detector
+# 🐦 Bird Object Localization using MobileNetV2
 
-An end-to-end computer vision and object localization project that predicts coordinates of bounding boxes around birds in images using transfer learning with **MobileNetV2**.
-
----
-
-## 📊 Dataset
-This project uses the **Caltech Birds - 2010** dataset containing images of various bird species with annotated bounding box coordinates.
-
-The preprocessing pipeline performs the following steps:
-1. Normalizes the image pixel values between `[-1, 1]`.
-2. Resizes all input images to a uniform shape of `(224, 224, 3)`.
-3. Normalizes bounding box coordinates `(xmin, ymin, xmax, ymax)` relative to image sizes.
+A TensorFlow/Keras implementation of **bird object localization** using **transfer learning** with a pre-trained **MobileNetV2** backbone. The model predicts bounding box coordinates around birds in images from the **Caltech Birds 2010** dataset through bounding box regression.
 
 ---
 
-## 🧠 Model Architecture
+## 🚀 Features
 
-The architecture uses transfer learning to leverage deep representations from a pre-trained feature extractor:
+- Transfer Learning with MobileNetV2
+- Bounding Box Regression
+- TensorFlow/Keras implementation
+- Image preprocessing and normalization
+- IoU-based localization evaluation
+- Bounding box visualization
+
+---
+
+## 📂 Dataset
+
+**Dataset:** Caltech Birds 2010 (CUB-200-2010)
+
+### Preprocessing
+
+- Resized images to **224 × 224**
+- Normalized pixel values to **[-1, 1]**
+- Normalized bounding box coordinates
+- Built efficient TensorFlow data pipelines
+
+---
+
+## 🏗️ Model Architecture
 
 ```
-          Input Image (224 × 224 × 3)
-                      │
-                      ▼
-        MobileNetV2 (Pre-trained Backbone)
-                      │
-                      ▼
-            GlobalAveragePooling2D
-                      │
-                      ▼
-                   Flatten
-                      │
-                      ▼
-               Dense(1024, ReLU)
-                      │
-                      ▼
-               Dense(512, ReLU)
-                      │
-                      ▼
-          Dense(4, Linear Activation)
-                      │
-                      ▼
-        Output Coordinates: [xmin, ymin, xmax, ymax]
+Input Image (224 × 224 × 3)
+            │
+            ▼
+Pre-trained MobileNetV2
+            │
+            ▼
+GlobalAveragePooling2D
+            │
+            ▼
+Flatten
+            │
+            ▼
+Dense (1024, ReLU)
+            │
+            ▼
+Dense (512, ReLU)
+            │
+            ▼
+Dense (4, Linear)
+            │
+            ▼
+Bounding Box Coordinates
+[xmin, ymin, xmax, ymax]
 ```
 
-### Configuration:
-* **Optimizer**: Stochastic Gradient Descent (SGD) with a momentum of `0.9`
-* **Loss Function**: Mean Squared Error (MSE)
-* **Epochs**: 50
-* **Batch Size**: 32
+---
+
+## ⚙️ Training Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| Framework | TensorFlow / Keras |
+| Backbone | MobileNetV2 |
+| Optimizer | SGD (Momentum = 0.9) |
+| Loss Function | Mean Squared Error (MSE) |
+| Batch Size | 32 |
+| Epochs | 50 |
+| Input Size | 224 × 224 × 3 |
 
 ---
 
-## 📈 Performance & Evaluation
+## 📈 Results
 
-* **Loss Trend**: Smooth convergence reaching a validation loss of `~0.014`.
-* **Intersection-over-Union (IoU)**: Validated against ground-truth boxes where predictions scoring `IoU >= 0.5` are marked as correct detections.
+| Metric | Value |
+|--------|------:|
+| Training Loss | **0.0014** |
+| Validation Loss | **0.0149** |
+| Localization Success Rate (IoU ≥ 0.5) | **54.6%** |
+
+The model achieved a **validation loss of 0.0149**, with **54.6%** of predicted bounding boxes obtaining an **Intersection over Union (IoU) ≥ 0.5** on the validation set.
 
 ---
 
-## 🛠️ How to Run
-1. Open the **`Bird_Bounding_Box_Detection.ipynb`** notebook in Google Colab or a local Jupyter environment.
-2. Select a GPU runtime.
-3. Run the installation cell to download dependencies.
-4. Run all cells sequentially. The final trained model will save as `birds.keras`.
+## 📊 Evaluation
+
+Localization performance is evaluated using **Intersection over Union (IoU)**, which measures the overlap between predicted and ground-truth bounding boxes.
+
+A prediction is considered successful when:
+
+```
+IoU ≥ 0.5
+```
+
+---
+
+## 🖼️ Sample Predictions
+
+> Add a few prediction results here showing the ground-truth and predicted bounding boxes.
+
+---
+
+## 🛠️ Installation
+
+```bash
+git clone https://github.com/<your-username>/bird-object-localization-mobilenetv2.git
+cd bird-object-localization-mobilenetv2
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## ▶️ Usage
+
+Run the notebook:
+
+```
+Bird_Bounding_Box_Detection.ipynb
+```
+
+The notebook performs:
+
+- Data preprocessing
+- Model training
+- Model evaluation
+- IoU calculation
+- Bounding box visualization
+
+The trained model is saved as:
+
+```
+birds.keras
+```
+
+---
+
+## 🧰 Tech Stack
+
+- Python
+- TensorFlow
+- Keras
+- MobileNetV2
+- NumPy
+- Matplotlib
