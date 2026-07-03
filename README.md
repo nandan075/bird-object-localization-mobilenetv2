@@ -118,7 +118,7 @@ cd bird-object-localization-mobilenetv2
 Install dependencies:
 
 ```bash
-pip install -r bird-object-localization-mobilenetv2/requirements.txt.txt
+pip install -r bird-object-localization-mobilenetv2/requirements.txt
 ```
 
 ---
